@@ -1,0 +1,8 @@
+{
+  "name": "DineFlow",
+  "description": "Multi-tenant restaurant and hotel dining management platform featuring QR table ordering, online payments, real-time kitchen & waiter operations, and analytics — debuting with Royal Bistro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

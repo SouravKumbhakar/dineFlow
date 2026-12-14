@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dineflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${SQL_DB_NAME:-dineflow}
+      POSTGRES_USER: ${SQL_ADMIN_USER:-dineflow_admin}
+      POSTGRES_PASSWORD: ${SQL_ADMIN_PASSWORD:-dineflow_local_dev}
+    ports:
+      - "5432:5432"
+    volumes:
+      - dineflow_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SQL_ADMIN_USER:-dineflow_admin} -d ${SQL_DB_NAME:-dineflow}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: dineflow-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - dineflow_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dineflow_pg_data:
+  dineflow_redis_data:

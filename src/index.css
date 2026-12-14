@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-background: #141513;
+  --color-foreground: #f6f2ea;
+  --color-card: #1c1d1a;
+  --color-card-foreground: #f6f2ea;
+  --color-primary: #eb8a32;
+  --color-primary-foreground: #141513;
+  --color-secondary: #232522;
+  --color-secondary-foreground: #f2ede3;
+  --color-muted: #20221f;
+  --color-muted-foreground: #a8a49b;
+  --color-accent: #d94e34;
+  --color-accent-foreground: #f6f2ea;
+  --color-border: rgba(246, 242, 234, 0.11);
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #fffdf8;
+
+  --color-cream: #f6f2ea;
+  --color-cream-ink: #1b1c19;
+  --color-burgundy: #5c1624;
+  --color-gold: #d4a656;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+@keyframes culinary-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.018);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translate3d(-4px, 18px, 0) scale(0.86);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.42;
+  }
+  72% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate3d(8px, -42px, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes smoke-drift {
+  0%,
+  100% {
+    transform: translate3d(-6px, 4px, 0) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(8px, -8px, 0) scale(1.08);
+    opacity: 0.56;
+  }
+}
+
+.animate-culinary-float {
+  animation: culinary-float 6.5s ease-in-out infinite;
+}
+
+.animate-steam-rise {
+  animation: steam-rise 4.8s ease-out infinite;
+}
+
+.animate-steam-rise-delayed {
+  animation: steam-rise 5.6s ease-out 1.9s infinite;
+}
+
+.animate-smoke-drift {
+  animation: smoke-drift 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-culinary-float,
+  .animate-steam-rise,
+  .animate-steam-rise-delayed,
+  .animate-smoke-drift {
+    animation: none !important;
+  }
+}
